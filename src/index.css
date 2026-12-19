@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #090d16;
+    color: #f1f5f9;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D Perspective Stage for GSAP motions */
+.perspective-stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+/* Luxury Champagne-Bronze CTA button with shimmer sweep & 3D elevation */
+.btn-luxury-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #eccda0 0%, #c89758 55%, #dfb77e 100%);
+  color: #11151d;
+  box-shadow: 0 8px 24px -6px rgba(216, 177, 120, 0.42);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.btn-luxury-gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.6s ease;
+}
+
+.btn-luxury-gold:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 28px -4px rgba(216, 177, 120, 0.58);
+}
+
+.btn-luxury-gold:hover::before {
+  left: 140%;
+}
+
+.btn-luxury-gold:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Dark obsidian frosted glass pill button */
+.btn-luxury-glass {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease,
+    border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.btn-luxury-glass:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px -6px rgba(216, 177, 120, 0.28);
+}
+
+.btn-luxury-glass:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Custom champagne range slider */
+input[type='range'].hud-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].hud-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #e2be89;
+  border: 2px solid #0e131d;
+  box-shadow: 0 0 10px rgba(226, 190, 137, 0.55);
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].hud-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type='range'].hud-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #e2be89;
+  border: 2px solid #0e131d;
+  box-shadow: 0 0 10px rgba(226, 190, 137, 0.55);
+  cursor: grab;
+}
+
+/* Subtle custom scrollbars */
+.hud-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.hud-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hud-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+.hud-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(226, 190, 137, 0.45);
+}
